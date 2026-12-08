@@ -43,6 +43,9 @@ def validate(text: str) -> None:
     missing = [m for m in REQUIRED_MARKERS if m not in text]
     if missing:
         raise ValueError(f"formula is missing markers: {missing}")
+    steps = [n for n in ("1)", "2)", "3)", "4)") if n in text]
+    if len(steps) != 4:
+        raise ValueError("formula must lay out its daily loop in 4 ordered steps")
 
 
 def write_entry(text: str) -> str:
